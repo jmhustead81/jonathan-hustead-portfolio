@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 ICONS = PUBLIC / "icons"
 
-BG = "#075951"
-FG = "#FAF9F5"
+BG = "#8DDBC8"
+FG = "#10161C"
 
 
 def draw_mark(size: int) -> Image.Image:

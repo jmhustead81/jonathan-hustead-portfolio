@@ -6,10 +6,11 @@
   font-display: swap;
 }
 :root {
-  --ink: #152729;
-  --accent: #075951;
-  --paper: #faf9f5;
-  --line: #cdd4ce;
+  color-scheme: dark;
+  --ink: #f3f3ed;
+  --accent: #8ddbc8;
+  --paper: #10161c;
+  --line: #324047;
   --gap: clamp(2.75rem, 5.2vw, 5rem);
   color: var(--ink);
   background: var(--paper);
@@ -48,13 +49,13 @@ button:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 3px solid #bc4c17;
+  outline: 3px solid #ffbc83;
   outline-offset: 4px;
 }
 .skip-link {
   position: absolute;
   top: -5rem;
-  background: white;
+  background: var(--paper);
   padding: 1rem;
   z-index: 2;
 }
@@ -107,7 +108,7 @@ nav a:last-child {
   aspect-ratio: 4/5;
   object-fit: cover;
   border-radius: 10px;
-  box-shadow: 10px 10px 0 #c9ded5;
+  box-shadow: 10px 10px 0 #27504d;
 }
 .label {
   font-size: 0.9rem;
@@ -153,7 +154,7 @@ h3 {
   font-size: clamp(1.13rem, 1.55vw, 1.35rem);
   line-height: 1.55;
   max-width: 48ch;
-  color: #35484b;
+  color: #ced7dd;
   text-wrap: pretty;
 }
 .actions,
@@ -177,7 +178,7 @@ button {
 }
 .button {
   background: var(--accent);
-  color: white;
+  color: #0c201e;
   border-radius: 6px;
   display: inline-flex;
   align-items: center;
@@ -187,7 +188,7 @@ button {
   font-weight: 600;
 }
 .button:hover {
-  background: #063f39;
+  background: #a9e9d9;
   text-decoration: none;
 }
 .button span {
@@ -212,7 +213,7 @@ button {
   display: grid;
   align-items: center;
   position: relative;
-  background: #cce0de;
+  background: #234449;
   aspect-ratio: 1.67;
   border-radius: 9px;
   padding: 6%;
@@ -220,27 +221,27 @@ button {
   grid-template-rows: minmax(0, 1fr);
 }
 .grid article:nth-child(2) .preview {
-  background: #dce4d4;
+  background: #35483e;
 }
 .grid article:nth-child(3) .preview {
-  background: #d6e2ec;
+  background: #293d55;
 }
 .grid article:nth-child(4) .preview {
-  background: #ecdccd;
+  background: #483c39;
 }
 .preview img {
   width: 100%;
   max-height: 100%;
   object-fit: contain;
   border-radius: 4px;
-  box-shadow: 0 6px 20px #12293224;
+  box-shadow: 0 6px 20px #05090c40;
 }
 .preview span {
   position: absolute;
   bottom: 12px;
   right: 12px;
   background: var(--ink);
-  color: white;
+  color: #0c201e;
   border-radius: 50%;
   width: 38px;
   line-height: 38px;
@@ -258,7 +259,7 @@ article p,
 .prose p,
 .section-lede {
   font-size: 1.1rem;
-  color: #3b4d50;
+  color: #c4ced5;
   margin-top: 0.65rem;
   text-wrap: pretty;
 }
@@ -277,7 +278,7 @@ summary {
   width: 100%;
   aspect-ratio: 1.9;
   object-fit: contain;
-  background: #fff;
+  background: #202c35;
   border: 1px solid var(--line);
   margin-bottom: 0.6rem;
 }
@@ -291,7 +292,7 @@ dialog {
   border-radius: 8px;
 }
 dialog::backdrop {
-  background: #091f22d9;
+  background: #04070aea;
 }
 dialog .bar {
   padding: 0.6rem 1rem;
@@ -326,7 +327,7 @@ body:has(dialog[open]) {
 }
 .row span {
   font-size: 0.94rem;
-  color: #526064;
+  color: #a6b7c2;
 }
 .role {
   font-weight: 600;
@@ -339,7 +340,7 @@ body:has(dialog[open]) {
   border-top: 1px solid var(--line);
 }
 .contact {
-  background: #e3eee8;
+  background: #162428;
 }
 .contact .split {
   border: 0;
@@ -363,10 +364,10 @@ body:has(dialog[open]) {
 input,
 textarea {
   width: 100%;
-  border: 1px solid #718881;
+  border: 1px solid #688780;
   border-radius: 5px;
   padding: 0.7rem;
-  background: #fffefc;
+  background: #10161c;
   font-weight: 400;
 }
 textarea {
@@ -391,7 +392,7 @@ footer {
   }
   .portrait {
     grid-row: 1;
-    box-shadow: 5px 5px 0 #c9ded5;
+    box-shadow: 5px 5px 0 #27504d;
   }
   .label {
     font-size: clamp(0.66rem, 2.8vw, 0.85rem);
@@ -478,5 +479,31 @@ footer {
   }
   article {
     break-inside: avoid;
+  }
+}
+
+@media screen {
+  .preview img,
+  .archive img {
+    filter: brightness(0.82);
+  }
+  .preview:hover img,
+  .preview:focus-visible img,
+  .archive a:hover img,
+  .archive a:focus-visible img {
+    filter: none;
+  }
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #13191e;
+    --paper: white;
+    --accent: #075951;
+    --line: #ddd;
+  }
+  body p,
+  body .row span {
+    color: #253036;
   }
 }

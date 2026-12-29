@@ -17,7 +17,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL('/images/og-image.png?v=2', site.url).href;
+const ogImage = new URL('/images/og-image.png?v=b7eff6c', site.url).href;
 const portraitImage = new URL(site.headshot.src, site.url).href;
 
 const structuredData = {
@@ -101,12 +101,12 @@ const structuredData = {
     <link rel="ai-catalog" href="https://jonathanhustead.com/.well-known/ai-catalog.json" />
     <link rel="ard" href="https://jonathanhustead.com/.well-known/ard.json" />
 
-    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=2" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-    <link rel="manifest" href="/site.webmanifest?v=2" />
+    <link rel="icon" href="/favicon.ico?v=b7eff6c" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=b7eff6c" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=b7eff6c" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=b7eff6c" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=b7eff6c" />
+    <link rel="manifest" href="/site.webmanifest?v=b7eff6c" />
     <meta name="application-name" content={site.name} />
     <meta name="apple-mobile-web-app-title" content="JH" />
     <meta name="mobile-web-app-capable" content="yes" />

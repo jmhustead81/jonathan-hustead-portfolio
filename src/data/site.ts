@@ -9,13 +9,12 @@ export const site = {
     'At Fanatics, I worked on hundreds of sports storefronts. Each team needed its own look, but a change to a shared page layout had to work across all of them.',
     'That same problem comes up in financial software. When two products need a search form, for instance, I want them to share the keyboard behavior. The filters can be completely different.',
     'I work through those decisions with designers and engineers in a prototype. At Advent, I use Razor Class Libraries to share the resulting components across .NET applications.',
-    'My current stack is .NET 10, Tailwind CSS, htmx, and Alpine.js. I work in Google Antigravity and use coding assistants including Claude Code and ChatGPT Codex.',
   ],
   contactTitle: 'Get in touch',
   links: {
     linkedin: 'https://www.linkedin.com/in/jmhustead',
     github: 'https://github.com/jmhustead81',
-    resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=stack10',
+    resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=editorial1',
   },
   headshot: {
     src: '/images/headshot-640.webp',
@@ -27,15 +26,12 @@ export const site = {
   },
   skills: {
     tools: ['Git', 'Claude Code', 'ChatGPT Codex', 'Google Antigravity'],
+    stack: ['.NET 10', 'Tailwind CSS', 'htmx', 'Alpine.js'],
     technical: [
-      '.NET 10',
       'Razor Class Libraries',
       'ASP.NET MVC',
-      'Alpine.js',
-      'htmx',
       'AngularJS',
       'jQuery',
-      'Tailwind CSS',
       'Bootstrap',
       'Kendo UI',
       'Python',
@@ -61,8 +57,8 @@ export const site = {
       location: 'Jacksonville, Florida',
       dates: 'August 2018 - Present',
       highlights: [
-        'I set the standards for layouts and accessible interactions across our products. I also build prototypes so teams can try a workflow before we connect it to live data.',
-        'I maintain shared MVC templates and build components in .NET 10. For older applications, I work with AngularJS and Kendo UI alongside newer micro-frontends.',
+        'I lead front-end architecture for financial applications. I work with designers to define accessible controls and build them into shared .NET 10 components so a fix can reach every product that uses them.',
+        'I also help teams introduce micro-frontends into existing applications while maintaining older screens built with AngularJS and Kendo UI.',
       ],
     },
     {
@@ -89,7 +85,7 @@ export const site = {
       location: 'Jacksonville, Florida',
       dates: 'May 2010 - June 2015',
       highlights: [
-        'I led front-end development for sports storefronts. I built page prototypes and shared styles that let each store use its own team colors and branding.',
+        'I led front-end work across hundreds of sports stores. I built shared templates and worked with design and marketing to test new layouts against brand and SEO requirements.',
       ],
     },
   ],

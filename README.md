@@ -30,4 +30,4 @@ Copy `.env.example` to `.env` and set `PUBLIC_WEB3FORMS_ACCESS_KEY` if you need 
 
 ## Content
 
-Site copy, experience, education, skills, and project metadata live in `src/data/site.ts`. The site generates `/index.md` from the same data. Featured captions live in `src/components/Projects.astro`. Run `python scripts/generate_resume.py` with ReportLab to rebuild the PDF and `python scripts/generate_icons.py` with Pillow to regenerate the monogram assets. Update asset version queries when replacing cached files.
+Site copy, experience, education, skills, and project metadata live in `src/data/site.ts`. The site generates `/index.md` from the same data. Featured captions live in `src/components/Projects.astro`. Run `python scripts/generate_resume.py` after `npm ci` and `python -m pip install reportlab fonttools brotli` to build the single-page PDF with embedded fonts and `python scripts/generate_icons.py` with Pillow to regenerate the monogram assets. Update asset version queries when replacing cached files.

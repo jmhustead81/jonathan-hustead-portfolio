@@ -1,305 +1,148 @@
-"""Generate Jonathan Hustead resume PDF from current portfolio content."""
-
+"""Build a one-page US Letter résumé using the site's local fonts."""
+from io import BytesIO
 from pathlib import Path
 
-from reportlab.lib.colors import Color, HexColor
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import inch
-from reportlab.platypus import (
-    Frame,
-    PageTemplate,
-    BaseDocTemplate,
-    Paragraph,
-    Spacer,
-    Table,
-    TableStyle,
-    KeepTogether,
-    HRFlowable,
-)
+from reportlab.lib.utils import simpleSplit
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont as EmbeddedFont
+from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "public" / "docs" / "Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf"
-
-INK = HexColor("#152729")
-MUTED = HexColor("#5c6570")
-ACCENT = HexColor("#075951")
-RULE = HexColor("#d5dbe3")
-LIGHT = HexColor("#f4f6f8")
-
-
-def styles():
-    return {
-        "name": ParagraphStyle(
-            "name",
-            fontName="Helvetica-Bold",
-            fontSize=22,
-            leading=26,
-            textColor=INK,
-            spaceAfter=2,
-        ),
-        "title": ParagraphStyle(
-            "title",
-            fontName="Helvetica",
-            fontSize=11,
-            leading=14,
-            textColor=ACCENT,
-            spaceAfter=4,
-        ),
-        "contact": ParagraphStyle(
-            "contact",
-            fontName="Helvetica",
-            fontSize=9.6,
-            leading=13.5,
-            textColor=MUTED,
-            spaceAfter=10,
-        ),
-        "h2": ParagraphStyle(
-            "h2",
-            fontName="Helvetica-Bold",
-            fontSize=10,
-            leading=13,
-            textColor=INK,
-            spaceBefore=8,
-            spaceAfter=4,
-        ),
-        "body": ParagraphStyle(
-            "body",
-            fontName="Helvetica",
-            fontSize=9.6,
-            leading=13.5,
-            textColor=INK,
-            spaceAfter=6,
-        ),
-        "role": ParagraphStyle(
-            "role",
-            fontName="Helvetica-Bold",
-            fontSize=10,
-            leading=13,
-            textColor=INK,
-        ),
-        "meta": ParagraphStyle(
-            "meta",
-            fontName="Helvetica",
-            fontSize=9.6,
-            leading=13.5,
-            textColor=MUTED,
-            spaceAfter=3,
-        ),
-        "bullet": ParagraphStyle(
-            "bullet",
-            fontName="Helvetica",
-            fontSize=9.6,
-            leading=13.5,
-            textColor=INK,
-            leftIndent=10,
-            firstLineIndent=-10,
-            spaceAfter=2,
-        ),
-        "small": ParagraphStyle(
-            "small",
-            fontName="Helvetica",
-            fontSize=9,
-            leading=12,
-            textColor=INK,
-        ),
-        "smallBold": ParagraphStyle(
-            "smallBold",
-            fontName="Helvetica-Bold",
-            fontSize=9,
-            leading=12,
-            textColor=INK,
-        ),
-        "mutedSmall": ParagraphStyle(
-            "mutedSmall",
-            fontName="Helvetica",
-            fontSize=8,
-            leading=10,
-            textColor=MUTED,
-        ),
-    }
+OUT = ROOT / "public/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf"
+LEFT, RIGHT = 40, 572
+INK = HexColor("#17262e")
+TEAL = HexColor("#075951")
+MUTED = HexColor("#435762")
+RULE = HexColor("#b4c9c6")
 
 
-def p(text: str, style):
-    return Paragraph(text.replace("&", "&amp;"), style)
-
-
-def section(title: str, s) -> list:
-    return [
-        p(title.upper(), s["h2"]),
-        HRFlowable(width="100%", thickness=1, color=RULE, spaceBefore=0, spaceAfter=6),
-    ]
-
-
-def job(role, company, location, dates, bullets, s) -> KeepTogether:
-    bits = [
-        Table(
-            [[p(role, s["role"]), p(dates, s["meta"])]],
-            colWidths=[5.1 * inch, 2.13 * inch],
-        ),
-        p(f"{company} | {location}", s["meta"]),
-    ]
-    bits[0].setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-            ]
-        )
-    )
-    for b in bullets:
-        bits.append(p(f"- {b}", s["bullet"]))
-    bits.append(Spacer(1, 10))
-    return KeepTogether(bits)
+def load_fonts():
+    for name, weight in [("Plex", 400), ("PlexSemi", 600), ("Serif", 560)]:
+        path = (f"@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-{weight}-normal.woff2"
+                if name != "Serif" else
+                "@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2")
+        font = TTFont(ROOT / "node_modules" / path, recalcTimestamp=False)
+        if name == "Serif":
+            instantiateVariableFont(font, {"wght": weight, "opsz": 36}, inplace=True)
+        font.flavor = None
+        stream = BytesIO()
+        font.save(stream)
+        stream.seek(0)
+        pdfmetrics.registerFont(EmbeddedFont(name, stream))
 
 
 def build():
-    s = styles()
-    doc = BaseDocTemplate(
-        str(OUT),
-        pagesize=letter,
-        leftMargin=0.55 * inch,
-        rightMargin=0.55 * inch,
-        topMargin=0.45 * inch,
-        bottomMargin=0.45 * inch,
-        title="Jonathan Hustead - Staff Software Engineer",
-        author="Jonathan Hustead",
-    )
-    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="normal")
-    doc.addPageTemplates([PageTemplate(id="main", frames=[frame])])
+    load_fonts()
+    buf = BytesIO()
+    c = Canvas(buf, pagesize=letter, invariant=True)
+    c.setTitle("Jonathan Hustead | Staff Software Engineer")
+    c.setAuthor("Jonathan Hustead")
+    c.setSubject("Front-end architecture and web development")
+    y = 728
 
-    summary = (
-        "Staff Software Engineer with over 20 years in web development. I lead front-end architecture "
-        "at SS&C Advent, where product teams share UI components across financial applications. "
-        "Previously, I built page templates and styles for hundreds of sports storefronts at Fanatics."
-    )
+    def text(x, value, size=10.5, font="Plex", color=INK, limit=RIGHT):
+        end = x + pdfmetrics.stringWidth(value, font, size)
+        if end > limit + .01:
+            raise ValueError(f"Line too wide: {value}")
+        c.setFillColor(color)
+        c.setFont(font, size)
+        c.drawString(x, y, value)
+        return end
 
-    experience = [
-        (
-            "Staff Software Engineer",
-            "SS&C Advent",
-            "Jacksonville, FL",
-            "Aug 2018 - Present",
-            [
-                "Lead front-end architecture across financial products. Work with designers to define shared page templates and accessible interaction patterns.",
-                "Maintain existing financial applications built with ASP.NET MVC, AngularJS, jQuery, and Kendo UI.",
-                "Test workflows with stakeholders using interactive prototypes before connecting to live APIs.",
-                "Build shared components in Razor Class Libraries for .NET 10 and introduce micro-frontends in existing products.",
-            ],
-        ),
-        (
-            "Web Marketing Manager",
-            "Optimum Healthcare IT",
-            "Jacksonville, FL",
-            "Jun 2016 - Jun 2018",
-            [
-                "Designed and developed corporate websites with the creative director.",
-                "Built and maintained custom WordPress applications with PHP, jQuery, HTML5, and CSS3.",
-            ],
-        ),
-        (
-            "Senior UI Engineer",
-            "Clearsense, LLC",
-            "Jacksonville, FL",
-            "Jun 2015 - Jun 2016",
-            [
-                "Helped establish the first UI framework for healthcare applications at Clearsense.",
-                "Built interactive prototypes in AngularJS and ASP.NET MVC for executive reviews.",
-            ],
-        ),
-        (
-            "Lead Front-End Developer",
-            "Fanatics, Inc.",
-            "Jacksonville, FL",
-            "May 2010 - Jun 2015",
-            [
-                "Worked with IT, design, SEO, and marketing to define front-end layouts and the technical requirements behind them.",
-                "Built prototype pages and style systems that kept branding consistent across hundreds of high-traffic sports storefronts.",
-            ],
-        ),
-    ]
+    def line(value, bullet=False):
+        nonlocal y
+        x = LEFT + (13 if bullet else 0)
+        if bullet:
+            text(LEFT, "•", 10, "PlexSemi", TEAL)
+        for part in simpleSplit(value, "Plex", 10.5, RIGHT - x):
+            text(x, part)
+            y -= 15
+        y -= 2.5
 
-    technical = [
-        "Razor Class Libraries", "ASP.NET MVC", "AngularJS", "Kendo UI",
-        "JavaScript", "jQuery", "Bootstrap", "Python", "PHP", "WordPress", "Coveo Search",
-    ]
-    expertise = [
-        "Front-end architecture", "Design systems", "Micro-frontends",
-        "Prototyping", "Web accessibility", "Usability testing",
-    ]
+    def section(title):
+        nonlocal y
+        y -= 14
+        end = text(LEFT, title, 14, "PlexSemi", TEAL)
+        c.setStrokeColor(RULE)
+        c.setLineWidth(.7)
+        c.line(end + 12, y + 4, RIGHT, y + 4)
+        y -= 22
 
-    story = []
-    story.append(p("JONATHAN HUSTEAD", s["name"]))
-    story.append(p("Staff Software Engineer", s["title"]))
-    story.append(
-        p(
-            "Jacksonville, FL  |  <link href='https://jonathanhustead.com/'>jonathanhustead.com</link>  |  <link href='https://linkedin.com/in/jmhustead'>linkedin.com/in/jmhustead</link>  |  <link href='https://github.com/jmhustead81'>github.com/jmhustead81</link>",
-            s["contact"],
-        )
-    )
+    def job(role, company, dates, *points):
+        nonlocal y
+        start = RIGHT - pdfmetrics.stringWidth(dates, "Plex", 10)
+        end = text(LEFT, role, 12, "PlexSemi")
+        text(end + 9, company, 11, "Plex", TEAL, start - 10)
+        text(start, dates, 10, "Plex", MUTED)
+        y -= 19
+        for point in points:
+            line(point, True)
+        y -= 8
 
-    story.extend(section("Professional Summary", s))
-    story.append(p(summary, s["body"]))
+    def row(label, value):
+        nonlocal y
+        text(LEFT, label, 10.5, "PlexSemi", INK, 159)
+        text(164, value)
+        y -= 18
 
-    story.append(Paragraph("<b>Current stack</b> &nbsp; | &nbsp; .NET 10 &nbsp; | &nbsp; Tailwind CSS &nbsp; | &nbsp; htmx &nbsp; | &nbsp; Alpine.js", s["body"]))
-    story.append(Paragraph("<b>Development tools</b> &nbsp; | &nbsp; Git &nbsp; | &nbsp; Claude Code &nbsp; | &nbsp; ChatGPT Codex &nbsp; | &nbsp; Google Antigravity", s["body"]))
-    story.extend(section("Professional Experience", s))
-    for item in experience:
-        story.append(job(*item, s))
+    text(LEFT, "Jonathan Hustead", 34, "Serif")
+    y -= 23
+    text(LEFT, "Staff Software Engineer", 15, "PlexSemi", TEAL)
+    y -= 20
+    x = text(LEFT, "Jacksonville, FL", 10, "Plex", MUTED)
+    for label, url in [
+        ("jonathanhustead.com", "https://jonathanhustead.com/"),
+        ("linkedin.com/in/jmhustead", "https://www.linkedin.com/in/jmhustead"),
+        ("github.com/jmhustead81", "https://github.com/jmhustead81"),
+    ]:
+        left = x + 18
+        x = text(left, label, 10, "Plex", TEAL)
+        c.linkURL(url, (left, y - 3, x, y + 10), relative=0)
+    y -= 23
+    line("I lead front-end architecture at SS&C Advent, where I build shared components for financial "
+         "applications. I’ve spent over 20 years in web development, including five years leading front-end work on "
+         "hundreds of sports storefronts at Fanatics.")
 
-    # Skills + education side by side
-    tech_text = "  |  ".join(technical)
-    expertise_text = "  |  ".join(expertise)
+    section("Experience")
+    job("Staff Software Engineer", "SS&C Advent", "Aug 2018 to Present",
+        "Set standards for page layouts and accessible interactions across financial applications. "
+        "Work with designers and product teams to decide which patterns to share.",
+        "Build .NET 10 components in Razor Class Libraries so teams can reuse controls and share "
+        "accessibility fixes across applications.",
+        "Prototype workflows with stakeholders before connecting them to live data. Use those reviews "
+        "to identify where individual products need different behavior.",
+        "Introduce micro-frontends into existing products while maintaining ASP.NET MVC applications "
+        "that use AngularJS and Kendo UI.")
+    job("Web Marketing Manager", "Optimum Healthcare IT", "Jun 2016 to Jun 2018",
+        "Partnered with the creative director on the public website and employee portal. Built and "
+        "maintained custom WordPress applications in PHP and JavaScript.")
+    job("Senior UI Engineer", "Clearsense", "Jun 2015 to Jun 2016",
+        "Helped establish the first UI framework for the company’s healthcare products. Built interactive "
+        "prototypes in AngularJS and ASP.NET MVC for executive reviews.")
+    job("Lead Front-End Developer", "Fanatics", "May 2010 to Jun 2015",
+        "Led front-end development for hundreds of sports storefronts. Built page templates and shared "
+        "styles that let each store use its own team colors and branding.",
+        "Prototyped store pages with design and marketing to meet brand and SEO requirements.")
 
-    left = [
-        p("ADDITIONAL TECHNOLOGIES", s["smallBold"]),
-        Spacer(1, 3),
-        HRFlowable(width="100%", thickness=1, color=RULE, spaceBefore=0, spaceAfter=5),
-        p(tech_text, s["small"]),
-        Spacer(1, 8),
-        p("CORE EXPERTISE", s["smallBold"]),
-        Spacer(1, 3),
-        HRFlowable(width="100%", thickness=1, color=RULE, spaceBefore=0, spaceAfter=5),
-        p(expertise_text, s["small"]),
-    ]
-    right = [
-        p("EDUCATION", s["smallBold"]),
-        Spacer(1, 3),
-        HRFlowable(width="100%", thickness=1, color=RULE, spaceBefore=0, spaceAfter=5),
-        p("Master of Science", s["smallBold"]),
-        p("Management Information Systems", s["small"]),
-        p("University of Central Florida", s["mutedSmall"]),
-        p("2007", s["mutedSmall"]),
-        Spacer(1, 6),
-        p("Bachelor of Science", s["smallBold"]),
-        p("Information Technology", s["small"]),
-        p("University of Central Florida", s["mutedSmall"]),
-        p("2005", s["mutedSmall"]),
-    ]
+    section("Technical skills")
+    row("Current stack", ".NET 10, Tailwind CSS, htmx, Alpine.js")
+    row("UI architecture", "Razor Class Libraries, ASP.NET MVC, design systems, micro-frontends")
+    row("Web development", "JavaScript, HTML, CSS, AngularJS, Kendo UI, jQuery, PHP, WordPress")
+    row("Additional skills", "Python, Bootstrap, Coveo Search, usability testing, SEO")
+    row("Development tools", "Git, Claude Code, ChatGPT Codex, Google Antigravity")
 
-    grid = Table([[left, right]], colWidths=[5.0 * inch, 2.23 * inch])
-    grid.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (0, 0), 12),
-                ("RIGHTPADDING", (1, 0), (1, 0), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-            ]
-        )
-    )
-    story.append(Spacer(1, 2))
-    story.append(grid)
-
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    doc.build(story)
-    print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
+    section("Education")
+    row("M.S., 2007", "Management Information Systems, University of Central Florida")
+    row("B.S., 2005", "Information Technology, University of Central Florida")
+    if y < 13:
+        raise ValueError(f"Content exceeds the printable area: {y}")
+    c.showPage()
+    c.save()
+    OUT.write_bytes(buf.getvalue())
 
 
 if __name__ == "__main__":

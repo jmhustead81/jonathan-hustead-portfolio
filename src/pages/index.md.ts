@@ -7,6 +7,8 @@ export function GET() {
     site.tagline,
     ...site.summary,
     '## Experience',
+    'Current stack: ' + site.skills.stack.join(', '),
+    'Development tools: ' + site.skills.tools.join(', '),
     ...site.experience.flatMap((job) => [
       '### ' + job.company,
       job.role + ' (' + job.dates + ')',

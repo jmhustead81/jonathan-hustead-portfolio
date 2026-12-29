@@ -6,8 +6,14 @@ import { site } from '../data/site';
   <div>
     <h2>Experience</h2>
     <a href={site.links.resume} download>
-      Download résumé (PDF) ↓
+      Download one-page résumé (PDF) ↓
     </a>
+    <dl class="toolset">
+      <dt>Current stack</dt>
+      <dd>{site.skills.stack.join(', ')}</dd>
+      <dt>Development tools</dt>
+      <dd>{site.skills.tools.join(', ')}</dd>
+    </dl>
   </div>
   <div>
     {site.experience.map((job) => (
@@ -24,3 +30,25 @@ import { site } from '../data/site';
     ))}
   </div>
 </section>
+
+<style>
+  .toolset {
+    margin: 2rem 0 0;
+    max-width: 34ch;
+  }
+  dt {
+    color: var(--ink);
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    color: #c4ced5;
+    text-wrap: pretty;
+  }
+  @media print {
+    dd {
+      color: var(--ink);
+    }
+  }
+</style>

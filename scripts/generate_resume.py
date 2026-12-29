@@ -185,10 +185,10 @@ def build():
             "Jacksonville, FL",
             "Aug 2018 - Present",
             [
-                "Lead UI architecture for enterprise products, working with design and engineering to define shared templates and patterns teams can reuse.",
-                "Build production front-end layouts in .NET and .NET Core with MVC, AngularJS, jQuery, and Kendo UI.",
+                "Lead front-end architecture across financial products. Work with designers to define shared page templates and accessible interaction patterns.",
+                "Maintain existing financial applications built with ASP.NET MVC, AngularJS, jQuery, and Kendo UI.",
                 "Test workflows with stakeholders using interactive prototypes before connecting to live APIs.",
-                "Develop shared components in Razor Class Libraries for .NET 10 applications and introduce micro-frontends into existing products.",
+                "Build shared components in Razor Class Libraries for .NET 10 and introduce micro-frontends in existing products.",
             ],
         ),
         (
@@ -224,30 +224,12 @@ def build():
     ]
 
     technical = [
-        ".NET 10",
-        "Razor Class Libraries",
-        "ASP.NET MVC",
-        "Alpine.js",
-        "htmx",
-        "AngularJS",
-        "jQuery",
-        "Tailwind CSS",
-        "Bootstrap",
-        "Kendo UI",
-        "Python",
-        "PHP",
-        "WordPress",
-        "Coveo Search",
+        "Razor Class Libraries", "ASP.NET MVC", "AngularJS", "Kendo UI",
+        "JavaScript", "jQuery", "Bootstrap", "Python", "PHP", "WordPress", "Coveo Search",
     ]
     expertise = [
-        "UI/UX Architecture",
-        "Design systems",
-        "Micro-Frontends",
-        "Rapid prototyping",
-        "Web accessibility",
-        "E-commerce Systems",
-        "Analytics & SEO",
-        "Usability Testing",
+        "Front-end architecture", "Design systems", "Micro-frontends",
+        "Prototyping", "Web accessibility", "Usability testing",
     ]
 
     story = []
@@ -263,6 +245,8 @@ def build():
     story.extend(section("Professional Summary", s))
     story.append(p(summary, s["body"]))
 
+    story.append(Paragraph("<b>Current stack</b> &nbsp; | &nbsp; .NET 10 &nbsp; | &nbsp; Tailwind CSS &nbsp; | &nbsp; htmx &nbsp; | &nbsp; Alpine.js", s["body"]))
+    story.append(Paragraph("<b>Development tools</b> &nbsp; | &nbsp; Git &nbsp; | &nbsp; Claude Code &nbsp; | &nbsp; ChatGPT Codex &nbsp; | &nbsp; Google Antigravity", s["body"]))
     story.extend(section("Professional Experience", s))
     for item in experience:
         story.append(job(*item, s))
@@ -272,7 +256,7 @@ def build():
     expertise_text = "  |  ".join(expertise)
 
     left = [
-        p("TECHNICAL SKILLS", s["smallBold"]),
+        p("ADDITIONAL TECHNOLOGIES", s["smallBold"]),
         Spacer(1, 3),
         HRFlowable(width="100%", thickness=1, color=RULE, spaceBefore=0, spaceAfter=5),
         p(tech_text, s["small"]),

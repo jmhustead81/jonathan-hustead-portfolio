@@ -9,12 +9,13 @@ export const site = {
     'At Fanatics, I worked on hundreds of sports storefronts. Each team needed its own look, but a change to a shared page layout had to work across all of them.',
     'That same problem comes up in financial software. When two products need a search form, for instance, I want them to share the keyboard behavior. The filters can be completely different.',
     'I work through those decisions with designers and engineers in a prototype. At Advent, I use Razor Class Libraries to share the resulting components across .NET applications.',
+    'My current stack is .NET 10, Tailwind CSS, htmx, and Alpine.js. I work in Google Antigravity and use coding assistants including Claude Code and ChatGPT Codex.',
   ],
   contactTitle: 'Get in touch',
   links: {
     linkedin: 'https://www.linkedin.com/in/jmhustead',
     github: 'https://github.com/jmhustead81',
-    resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=2',
+    resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=stack10',
   },
   headshot: {
     src: '/images/headshot-640.webp',
@@ -25,6 +26,7 @@ export const site = {
     height: 800,
   },
   skills: {
+    tools: ['Git', 'Claude Code', 'ChatGPT Codex', 'Google Antigravity'],
     technical: [
       '.NET 10',
       'Razor Class Libraries',

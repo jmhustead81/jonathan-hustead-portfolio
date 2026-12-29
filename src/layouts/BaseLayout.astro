@@ -57,7 +57,7 @@ const structuredData = {
         name: item.school,
       })),
       sameAs: [site.links.linkedin, site.links.github],
-      knowsAbout: [...site.skills.expertise, ...site.skills.technical.slice(0, 8)],
+      knowsAbout: [...site.skills.expertise, ...site.skills.technical.slice(0, 8), ...site.skills.tools],
       worksFor: {
         '@type': 'Organization',
         name: site.experience[0].company,

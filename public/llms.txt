@@ -6,7 +6,7 @@
 
 - [Work and experience](https://jonathanhustead.com/index.md)
 - [Project screenshots](https://jonathanhustead.com/#work)
-- [Résumé](https://jonathanhustead.com/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf)
+- [Résumé](https://jonathanhustead.com/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=stack10)
 - [Contact](https://jonathanhustead.com/#contact)
 
 ## Profiles

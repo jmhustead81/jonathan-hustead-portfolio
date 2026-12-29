@@ -32,6 +32,18 @@ const archive = site.projects.filter((p) => !selected.some((f) => f.image === p.
 
 <section id="work" class="wrap">
   <h2>Selected work</h2>
+  <article id="signaldesk">
+    <img src="/images/projects/signaldesk.png" alt="SignalDesk incident history with search and status filters" width="1280" height="960" loading="lazy" />
+    <div>
+      <h3>SignalDesk</h3>
+      <p>When you send a teammate a link to a page of incident reports, they should see the same reports you do. SignalDesk keeps the filters and page number in the URL, even with JavaScript turned off.</p>
+      <p>The dashboard uses a .NET 10 Razor Class Library. With htmx, changing a filter updates just the results.</p>
+      <div class="links">
+        <a class="button" href={site.links.signaldesk}>Live demo <span aria-hidden="true">↗</span></a>
+        <a href={site.links.signaldeskSource}>Source code</a>
+      </div>
+    </div>
+  </article>
   <div class="grid">
     {selected.map((project) => (
       <article>
@@ -106,3 +118,30 @@ const archive = site.projects.filter((p) => !selected.some((f) => f.image === p.
     if (event.target === modal) modal.close();
   });
 </script>
+
+<style>
+  #signaldesk {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 2rem;
+  }
+  #signaldesk img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+  }
+  #signaldesk .links {
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 50rem) {
+    #signaldesk { grid-template-columns: 1fr; }
+  }
+</style>

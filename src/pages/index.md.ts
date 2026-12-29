@@ -17,6 +17,7 @@ export function GET() {
     '## Education',
     ...site.education.map((e) => [e.degree, e.field, e.school, e.year].join(', ')),
     '## Links',
+    '[SignalDesk live demo](' + site.links.signaldesk + ') · [Source code](' + site.links.signaldeskSource + ')',
     '[Work](' + site.url + '/#work)',
     '[Résumé](' + site.url + site.links.resume + ')',
     '[Contact](' + site.url + '/#contact)',

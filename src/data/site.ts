@@ -12,6 +12,8 @@ export const site = {
   ],
   contactTitle: 'Get in touch',
   links: {
+    signaldesk: 'https://signaldesk.jonathanhustead.com/',
+    signaldeskSource: 'https://github.com/jmhustead81/SignalDesk',
     linkedin: 'https://www.linkedin.com/in/jmhustead',
     github: 'https://github.com/jmhustead81',
     resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=editorial1',

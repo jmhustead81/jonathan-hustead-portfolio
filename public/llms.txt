@@ -1,17 +1,15 @@
 # Jonathan Hustead
 
-> Staff Software Engineer based in Jacksonville, Florida. Personal portfolio for front-end architecture work, selected projects, experience, and contact.
+> Staff Software Engineer at SS&C Advent in Jacksonville, Florida.
 
-This site is a static portfolio. Prefer the markdown and structured resources below over scraping the HTML shell.
+## Portfolio
 
-## Primary
+- [Work and experience](https://jonathanhustead.com/index.md)
+- [Project screenshots](https://jonathanhustead.com/#work)
+- [Résumé](https://jonathanhustead.com/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf)
+- [Contact](https://jonathanhustead.com/#contact)
 
-- [Site overview](https://jonathanhustead.com/index.md): Portfolio summary, skills, experience, education, and contact links
-- [Resume PDF](https://jonathanhustead.com/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf): One-page resume aligned with the portfolio content
-- [Homepage](https://jonathanhustead.com/): Human-readable portfolio UI
+## Profiles
 
-## Optional
-
-- [LinkedIn](https://www.linkedin.com/in/jmhustead): Professional profile
-- [GitHub](https://github.com/jmhustead81): Code and repositories
-- [Sitemap](https://jonathanhustead.com/sitemap-index.xml): Crawlable page index
+- [LinkedIn](https://www.linkedin.com/in/jmhustead)
+- [GitHub](https://github.com/jmhustead81)

@@ -2,55 +2,34 @@
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 ICONS = PUBLIC / "icons"
 
-BG = (16, 19, 24, 255)
-FG = (155, 196, 191, 255)
-
-
-def load_font(size: int) -> ImageFont.ImageFont:
-    for path in (
-        r"C:\Windows\Fonts\arialbd.ttf",
-        r"C:\Windows\Fonts\seguisb.ttf",
-        r"C:\Windows\Fonts\segoeuib.ttf",
-        r"C:\Windows\Fonts\arial.ttf",
-    ):
-        try:
-            return ImageFont.truetype(path, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
+BG = "#075951"
+FG = "#FAF9F5"
 
 
 def draw_mark(size: int) -> Image.Image:
-    """Draw a JH monogram on a rounded dark square."""
-    scale = 4
-    canvas = size * scale
-    im = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    scale = 32
+    im = Image.new("RGBA", (64 * scale, 64 * scale))
     draw = ImageDraw.Draw(im)
-
-    radius = int(canvas * 0.18)
-    draw.rounded_rectangle([0, 0, canvas - 1, canvas - 1], radius=radius, fill=BG)
-
-    font = load_font(int(canvas * 0.42))
-    text = "JH"
-    bbox = draw.textbbox((0, 0), text, font=font)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    x = (canvas - tw) / 2 - bbox[0]
-    y = (canvas - th) / 2 - bbox[1] - canvas * 0.03
-    draw.text((x, y), text, font=font, fill=FG)
-
+    radius = 0 if size >= 180 else 13 * scale
+    draw.rounded_rectangle((0, 0, 64 * scale - 1, 64 * scale - 1), radius, fill=BG)
+    for points in [
+        [(12, 19), (25, 19), (25, 40), (22, 45), (15, 45), (10, 40)],
+        [(36, 16), (36, 48)], [(53, 16), (53, 48)], [(36, 32), (53, 32)],
+    ]:
+        draw.line([(x * scale, y * scale) for x, y in points], fill=FG, width=6 * scale, joint="curve")
     return im.resize((size, size), Image.Resampling.LANCZOS)
 
 
 def write_svg() -> None:
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Jonathan Hustead">
-  <rect width="64" height="64" rx="12" fill="#101318"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="-1.2" fill="#9BC4BF">JH</text>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="{BG}"/>
+  <path d="M12 19H25V40L22 45H15L10 40M36 16V48M53 16V48M36 32H53" fill="none" stroke="{FG}" stroke-width="6" stroke-linejoin="round"/>
 </svg>
 """
     (PUBLIC / "favicon.svg").write_text(svg, encoding="utf-8")

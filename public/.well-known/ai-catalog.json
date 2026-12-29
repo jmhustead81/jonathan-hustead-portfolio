@@ -19,8 +19,8 @@
         "What front-end experience does Jonathan Hustead have?",
         "How can I contact Jonathan Hustead?"
       ],
-      "version": "1.0.0",
-      "updatedAt": "2026-09-26T00:00:00Z"
+      "version": "1.1.0",
+      "updatedAt": "2026-12-29T00:00:00Z"
     },
     {
       "identifier": "urn:air:jonathanhustead.com:portfolio:llms",
@@ -34,8 +34,8 @@
         "Where is Jonathan Hustead's resume?",
         "What pages should an agent read on jonathanhustead.com?"
       ],
-      "version": "1.0.0",
-      "updatedAt": "2026-09-26T00:00:00Z"
+      "version": "1.1.0",
+      "updatedAt": "2026-12-29T00:00:00Z"
     }
   ]
 }

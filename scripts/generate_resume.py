@@ -21,9 +21,9 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public" / "docs" / "Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf"
 
-INK = HexColor("#101318")
+INK = HexColor("#152729")
 MUTED = HexColor("#5c6570")
-ACCENT = HexColor("#0f6f69")
+ACCENT = HexColor("#075951")
 RULE = HexColor("#d5dbe3")
 LIGHT = HexColor("#f4f6f8")
 
@@ -49,8 +49,8 @@ def styles():
         "contact": ParagraphStyle(
             "contact",
             fontName="Helvetica",
-            fontSize=9,
-            leading=12,
+            fontSize=9.6,
+            leading=13.5,
             textColor=MUTED,
             spaceAfter=10,
         ),
@@ -66,8 +66,8 @@ def styles():
         "body": ParagraphStyle(
             "body",
             fontName="Helvetica",
-            fontSize=9,
-            leading=12,
+            fontSize=9.6,
+            leading=13.5,
             textColor=INK,
             spaceAfter=6,
         ),
@@ -81,16 +81,16 @@ def styles():
         "meta": ParagraphStyle(
             "meta",
             fontName="Helvetica",
-            fontSize=9,
-            leading=12,
+            fontSize=9.6,
+            leading=13.5,
             textColor=MUTED,
             spaceAfter=3,
         ),
         "bullet": ParagraphStyle(
             "bullet",
             fontName="Helvetica",
-            fontSize=9,
-            leading=11.5,
+            fontSize=9.6,
+            leading=13.5,
             textColor=INK,
             leftIndent=10,
             firstLineIndent=-10,
@@ -99,15 +99,15 @@ def styles():
         "small": ParagraphStyle(
             "small",
             fontName="Helvetica",
-            fontSize=8.5,
-            leading=11,
+            fontSize=9,
+            leading=12,
             textColor=INK,
         ),
         "smallBold": ParagraphStyle(
             "smallBold",
             fontName="Helvetica-Bold",
-            fontSize=8.5,
-            leading=11,
+            fontSize=9,
+            leading=12,
             textColor=INK,
         ),
         "mutedSmall": ParagraphStyle(
@@ -135,7 +135,7 @@ def job(role, company, location, dates, bullets, s) -> KeepTogether:
     bits = [
         Table(
             [[p(role, s["role"]), p(dates, s["meta"])]],
-            colWidths=[4.7 * inch, 2.3 * inch],
+            colWidths=[5.1 * inch, 2.13 * inch],
         ),
         p(f"{company} | {location}", s["meta"]),
     ]
@@ -153,7 +153,7 @@ def job(role, company, location, dates, bullets, s) -> KeepTogether:
     )
     for b in bullets:
         bits.append(p(f"- {b}", s["bullet"]))
-    bits.append(Spacer(1, 6))
+    bits.append(Spacer(1, 10))
     return KeepTogether(bits)
 
 
@@ -173,10 +173,9 @@ def build():
     doc.addPageTemplates([PageTemplate(id="main", frames=[frame])])
 
     summary = (
-        "Staff Software Engineer with more than twenty years in front-end development. "
-        "I own UI architecture for enterprise products, with a focus on reusable patterns, "
-        "accessible interfaces, and systems that stay fast as they grow. Most of my career "
-        "has been in financial services and healthcare, with earlier years on large-scale e-commerce."
+        "Staff Software Engineer with over 20 years in web development. I lead front-end architecture "
+        "at SS&C Advent, where product teams share UI components across financial applications. "
+        "Previously, I built page templates and styles for hundreds of sports storefronts at Fanatics."
     )
 
     experience = [
@@ -188,8 +187,8 @@ def build():
             [
                 "Lead UI architecture for enterprise products, working with design and engineering to define shared templates and patterns teams can reuse.",
                 "Build production front-end layouts in .NET and .NET Core with MVC, AngularJS, jQuery, and Kendo UI.",
-                "Prototype early with stakeholders so we can prove a flow before wiring it to backend APIs.",
-                "Push the stack forward where it counts, including .NET Core 10 work and micro-frontend structures when the app shape starts to get in the way.",
+                "Test workflows with stakeholders using interactive prototypes before connecting to live APIs.",
+                "Develop shared components in Razor Class Libraries for .NET 10 applications and introduce micro-frontends into existing products.",
             ],
         ),
         (
@@ -198,7 +197,7 @@ def build():
             "Jacksonville, FL",
             "Jun 2016 - Jun 2018",
             [
-                "Worked with the Creative Director on design and development for corporate sites and marketing properties.",
+                "Designed and developed corporate websites with the creative director.",
                 "Built and maintained custom WordPress applications with PHP, jQuery, HTML5, and CSS3.",
             ],
         ),
@@ -208,8 +207,8 @@ def build():
             "Jacksonville, FL",
             "Jun 2015 - Jun 2016",
             [
-                "Helped a young startup grow by shaping the first real UI frameworks instead of one-off screens.",
-                "Built interactive prototypes in AngularJS, .NET MVC, and jQuery for executive demos and proof-of-concept reviews.",
+                "Helped establish the first UI framework for healthcare applications at Clearsense.",
+                "Built interactive prototypes in AngularJS and ASP.NET MVC for executive reviews.",
             ],
         ),
         (
@@ -225,8 +224,8 @@ def build():
     ]
 
     technical = [
-        ".NET Core 10",
-        ".NET RCL",
+        ".NET 10",
+        "Razor Class Libraries",
         "ASP.NET MVC",
         "Alpine.js",
         "htmx",
@@ -245,7 +244,7 @@ def build():
         "Design systems",
         "Micro-Frontends",
         "Rapid prototyping",
-        "ADA Compliance",
+        "Web accessibility",
         "E-commerce Systems",
         "Analytics & SEO",
         "Usability Testing",
@@ -256,7 +255,7 @@ def build():
     story.append(p("Staff Software Engineer", s["title"]))
     story.append(
         p(
-            "Jacksonville, FL  |  jonathanhustead.com  |  linkedin.com/in/jmhustead  |  github.com/jmhustead81",
+            "Jacksonville, FL  |  <link href='https://jonathanhustead.com/'>jonathanhustead.com</link>  |  <link href='https://linkedin.com/in/jmhustead'>linkedin.com/in/jmhustead</link>  |  <link href='https://github.com/jmhustead81'>github.com/jmhustead81</link>",
             s["contact"],
         )
     )
@@ -298,7 +297,7 @@ def build():
         p("2005", s["mutedSmall"]),
     ]
 
-    grid = Table([[left, right]], colWidths=[4.85 * inch, 2.15 * inch])
+    grid = Table([[left, right]], colWidths=[5.0 * inch, 2.23 * inch])
     grid.setStyle(
         TableStyle(
             [

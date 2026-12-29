@@ -1,264 +1,108 @@
 ---
 import { site } from '../data/site';
+const features = [
+  [
+    'gate-reskin',
+    'Gate intranet',
+    'Employees use Gate to open internal tools and catch up on company news. The redesign puts the app launcher beside the news feed so a long announcement can’t push it down the page.',
+  ],
+  [
+    'status-page',
+    'Service status',
+    'The first thing a client wants to know is whether the service is up. A check mark answers that question. The calendar shows how often the service went down over the past year.',
+  ],
+  [
+    'advent-community',
+    'Advent Community',
+    'Clients can start with the product they use. Each row links directly to that product’s training and support resources, even when the client uses several Advent applications.',
+  ],
+  [
+    'optimum-portal',
+    'Employee portal',
+    'At Optimum Healthcare IT, I worked on the employee portal as well as the public website. The portal separates popular downloads from new ones, so a form people need every week stays easy to find.',
+  ],
+] as const;
+const selected = features.map(([slug, title, description]) => ({
+  ...site.projects.find((p) => p.image.endsWith('/' + slug + '.webp'))!,
+  title,
+  description,
+}));
+const archive = site.projects.filter((p) => !selected.some((f) => f.image === p.image));
 ---
 
-<section class="section work" id="work" aria-labelledby="work-title">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="section-kicker">Selected work</p>
-      <h2 class="section-title" id="work-title">{site.workTitle}</h2>
-      <p class="section-lede">
-        {site.workLede}
-      </p>
-    </div>
-
-    <ul class="work__grid" data-project-grid>
-      {
-        site.projects.map((project, index) => (
-          <li class="reveal" style={`transition-delay: ${Math.min(index * 40, 280)}ms`}>
-            <button
-              type="button"
-              class="work__item"
-              data-project-trigger
-              data-index={index}
-              aria-haspopup="dialog"
-            >
-              <img
-                src={project.image.replace('/projects/', '/projects/thumbs/')}
-                srcset={`${project.image.replace('/projects/', '/projects/thumbs/')} 860w, ${project.image} 1280w`}
-                sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
-                alt=""
-                width="860"
-                height="538"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="work__caption">
-                <span class="work__title">{project.title}</span>
-                <span class="work__org">{project.org}</span>
-              </span>
-            </button>
-          </li>
-        ))
-      }
-    </ul>
+<section id="work" class="wrap">
+  <h2>Selected work</h2>
+  <div class="grid">
+    {selected.map((project) => (
+      <article>
+        <a
+          class="preview"
+          href={project.image}
+          data-title={project.title}
+          aria-label={'Enlarge ' + project.title}
+        >
+          <img src={project.image} alt={project.title + ' interface'} loading="lazy" />
+          <span aria-hidden="true">↗</span>
+        </a>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+      </article>
+    ))}
   </div>
-
-  <div class="lightbox" data-lightbox hidden>
-    <div class="lightbox__backdrop" data-lightbox-close tabindex="-1"></div>
-    <div
-      class="lightbox__dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lightbox-title"
-      tabindex="-1"
-      data-lightbox-dialog
-    >
-      <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close project preview">
-        Close
-      </button>
-      <img data-lightbox-image alt="" width="1280" height="800" />
-      <div class="lightbox__meta">
-        <h3 id="lightbox-title" data-lightbox-title></h3>
-        <p data-lightbox-org></p>
-      </div>
-      <div class="lightbox__nav">
-        <button type="button" data-lightbox-prev>Previous</button>
-        <button type="button" data-lightbox-next>Next</button>
-      </div>
+  <details>
+    <summary>More projects ({archive.length})</summary>
+    <div class="grid archive">
+      {archive.map((p) => (
+        <a href={p.image} data-title={p.title}>
+          <img src={p.image.replace('/projects/', '/projects/thumbs/')} alt="" loading="lazy" />
+          {p.title} ↗
+        </a>
+      ))}
     </div>
-  </div>
+  </details>
+  <dialog aria-labelledby="project-title">
+    <div class="bar">
+      <h3 id="project-title" aria-live="polite"></h3>
+      <form method="dialog">
+        <button>Close ×</button>
+      </form>
+    </div>
+    <a id="original" aria-label="Open full-size screenshot">
+      <img alt="" />
+    </a>
+    <div class="bar">
+      <button id="prev">← Previous</button>
+      <button id="next">Next →</button>
+    </div>
+  </dialog>
 </section>
-
-<script define:vars={{ projects: site.projects }}>
-  const lightbox = document.querySelector('[data-lightbox]');
-  const dialog = document.querySelector('[data-lightbox-dialog]');
-  const image = document.querySelector('[data-lightbox-image]');
-  const title = document.querySelector('[data-lightbox-title]');
-  const org = document.querySelector('[data-lightbox-org]');
-  const triggers = [...document.querySelectorAll('[data-project-trigger]')];
-  let activeIndex = 0;
-  let lastFocus = null;
-
-  const render = (index) => {
-    activeIndex = (index + projects.length) % projects.length;
-    const project = projects[activeIndex];
-    image.src = project.image;
-    image.alt = `Screenshot of ${project.title}`;
-    title.textContent = project.title;
-    org.textContent = project.org;
-  };
-
-  const open = (index) => {
-    lastFocus = document.activeElement;
-    render(index);
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    dialog.focus();
-  };
-
-  const close = () => {
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-    lastFocus?.focus?.();
-  };
-
-  triggers.forEach((trigger) => {
-    trigger.addEventListener('click', () => open(Number(trigger.dataset.index)));
+<script>
+  const modal = document.querySelector('dialog')!;
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-title]'));
+  const original = modal.querySelector('a')!;
+  const img = original.querySelector('img')!;
+  let active = 0;
+  function show(index: number) {
+    active = (index + links.length) % links.length;
+    const link = links[active];
+    original.href = img.src = link.href;
+    modal.querySelector('h3')!.textContent = img.alt = link.dataset.title!;
+  }
+  links.forEach((link, i) =>
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(i);
+      modal.showModal();
+    }),
+  );
+  modal.querySelector('#prev')!.addEventListener('click', () => show(active - 1));
+  modal.querySelector('#next')!.addEventListener('click', () => show(active + 1));
+  modal.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(active - 1);
+    if (event.key === 'ArrowRight') show(active + 1);
   });
-
-  lightbox?.querySelectorAll('[data-lightbox-close]').forEach((el) => {
-    el.addEventListener('click', close);
-  });
-
-  document.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => render(activeIndex - 1));
-  document.querySelector('[data-lightbox-next]')?.addEventListener('click', () => render(activeIndex + 1));
-
-  document.addEventListener('keydown', (event) => {
-    if (lightbox?.hidden) return;
-    if (event.key === 'Escape') close();
-    if (event.key === 'ArrowLeft') render(activeIndex - 1);
-    if (event.key === 'ArrowRight') render(activeIndex + 1);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) modal.close();
   });
 </script>
-
-<style>
-  .work__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .work__item {
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    text-align: left;
-    cursor: pointer;
-    color: inherit;
-    display: grid;
-    gap: 0.7rem;
-  }
-
-  .work__item img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: calc(var(--radius) + 0.1rem);
-    background: var(--surface);
-    transition:
-      transform 320ms var(--ease),
-      filter 320ms var(--ease);
-  }
-
-  .work__item:hover img,
-  .work__item:focus-visible img {
-    transform: translateY(-3px);
-    filter: saturate(1.05) contrast(1.02);
-  }
-
-  .work__caption {
-    display: grid;
-    gap: 0.15rem;
-  }
-
-  .work__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.05rem;
-  }
-
-  .work__org {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .lightbox[hidden] {
-    display: none;
-  }
-
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-  }
-
-  .lightbox__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 10, 14, 0.82);
-  }
-
-  .lightbox__dialog {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 58rem);
-    max-height: calc(100svh - 2rem);
-    overflow: auto;
-    background: var(--bg-elevated);
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) + 0.2rem);
-    padding: 1rem;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .lightbox__dialog img {
-    width: 100%;
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-
-  .lightbox__meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin-top: 0.9rem;
-  }
-
-  .lightbox__meta p {
-    color: var(--muted);
-  }
-
-  .lightbox__close,
-  .lightbox__nav button {
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    border-radius: var(--radius);
-    padding: 0.55rem 0.85rem;
-  }
-
-  .lightbox__close {
-    position: absolute;
-    top: 1.35rem;
-    right: 1.35rem;
-    z-index: 2;
-  }
-
-  .lightbox__nav {
-    display: flex;
-    gap: 0.6rem;
-    margin-top: 1rem;
-  }
-
-  @media (max-width: 900px) {
-    .work__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 560px) {
-    .work__grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

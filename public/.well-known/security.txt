@@ -1,3 +1,4 @@
 Contact: https://jonathanhustead.com/#contact
 Preferred-Languages: en
-Canonical: https://jonathanhustead.com/
+Canonical: https://jonathanhustead.com/.well-known/security.txt
+Expires: 2027-12-20T00:00:00Z

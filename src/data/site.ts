@@ -3,39 +3,31 @@ export const site = {
   title: 'Staff Software Engineer',
   location: 'Jacksonville, Florida',
   url: 'https://jonathanhustead.com',
-  emailLabel: 'Contact form',
   tagline:
-    'I build front-end systems that stay fast and usable as products grow. Most of my work sits between design intent and production-ready UI.',
+    'I lead front-end architecture at SS&C Advent, where we build software for investment professionals. I’ve worked on the web for over 20 years.',
   summary: [
-    'I am a Staff Software Engineer with more than twenty years in front-end development. In my current role I own much of the UI architecture work, which means setting patterns other teams can reuse and keeping complex products coherent as they evolve. The goal is usually the same: pages that feel quick and hold up across devices, with accessibility treated as part of the build rather than a late pass.',
-    'Day to day I work in .NET Core, Razor Class Libraries, MVC, and micro-frontend setups when a monolith needs room to breathe. I have an M.S. in Management Information Systems from UCF. Most of my career has been spent on product UI in financial services and healthcare, with earlier years on large-scale e-commerce.',
+    'At Fanatics, I worked on hundreds of sports storefronts. Each team needed its own look, but a change to a shared page layout had to work across all of them.',
+    'That same problem comes up in financial software. When two products need a search form, for instance, I want them to share the keyboard behavior. The filters can be completely different.',
+    'I work through those decisions with designers and engineers in a prototype. At Advent, I use Razor Class Libraries to share the resulting components across .NET applications.',
   ],
-  aboutTitle: 'What I spend my time on',
-  workTitle: 'Projects and product UI',
-  workLede:
-    'Screenshots from products I have designed or engineered. You will see admin tools and status systems here, plus marketing sites and internal portals.',
-  experienceTitle: 'Where the work has been',
-  educationTitle: 'Where I studied',
   contactTitle: 'Get in touch',
-  contactLede:
-    'If you want to talk about front-end architecture or a product UI problem, send a message. I usually reply within a few business days.',
   links: {
     linkedin: 'https://www.linkedin.com/in/jmhustead',
     github: 'https://github.com/jmhustead81',
-    resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf',
+    resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=2',
   },
   headshot: {
     src: '/images/headshot-640.webp',
     srcSet: '/images/headshot-320.webp 320w, /images/headshot-640.webp 640w',
-    sizes: '(max-width: 820px) 18rem, 16rem',
+    sizes: '(max-width: 740px) 8rem, 20rem',
     alt: 'Portrait of Jonathan Hustead',
     width: 640,
     height: 800,
   },
   skills: {
     technical: [
-      '.NET Core 10',
-      '.NET RCL',
+      '.NET 10',
+      'Razor Class Libraries',
       'ASP.NET MVC',
       'Alpine.js',
       'htmx',
@@ -50,11 +42,11 @@ export const site = {
       'Coveo Search',
     ],
     expertise: [
-      'UI/UX Architecture',
+      'Front-end architecture',
       'Design systems',
-      'Micro-Frontends',
+      'Micro-frontends',
       'Rapid prototyping',
-      'ADA Compliance',
+      'Web accessibility',
       'E-commerce Systems',
       'Analytics & SEO',
       'Usability Testing',
@@ -67,10 +59,8 @@ export const site = {
       location: 'Jacksonville, Florida',
       dates: 'August 2018 - Present',
       highlights: [
-        'Lead UI architecture for enterprise products, working with design and engineering to define shared templates and patterns teams can actually reuse.',
-        'Build production front-end layouts in .NET and .NET Core with MVC, AngularJS, jQuery, and Kendo UI.',
-        'Prototype early with stakeholders so we can prove a flow before we wire it to backend APIs.',
-        'Push the stack forward where it counts, including .NET Core 10 work and micro-frontend structures when the old shape of the app starts to get in the way.',
+        'I set the standards for layouts and accessible interactions across our products. I also build prototypes so teams can try a workflow before we connect it to live data.',
+        'I maintain shared MVC templates and build components in .NET 10. For older applications, I work with AngularJS and Kendo UI alongside newer micro-frontends.',
       ],
     },
     {
@@ -79,8 +69,7 @@ export const site = {
       location: 'Jacksonville, Florida',
       dates: 'June 2016 - June 2018',
       highlights: [
-        'Worked with the Creative Director on design and development for corporate sites and marketing properties.',
-        'Built and maintained custom WordPress applications with PHP, jQuery, HTML5, and CSS3.',
+        'I worked with the creative director on the company website and employee portal. I built custom WordPress applications in PHP and maintained the front end.',
       ],
     },
     {
@@ -89,8 +78,7 @@ export const site = {
       location: 'Jacksonville, Florida',
       dates: 'June 2015 - June 2016',
       highlights: [
-        'Helped a young startup grow by shaping the first real UI frameworks instead of one-off screens.',
-        'Built interactive prototypes in AngularJS, .NET MVC, and jQuery for executive demos and proof-of-concept reviews.',
+        'I helped establish the first UI framework at Clearsense. I built interactive prototypes in AngularJS and ASP.NET MVC so executives could try proposed features before committing to development.',
       ],
     },
     {
@@ -99,8 +87,7 @@ export const site = {
       location: 'Jacksonville, Florida',
       dates: 'May 2010 - June 2015',
       highlights: [
-        'Worked with IT, design, SEO, and marketing to define front-end layouts and the technical requirements behind them.',
-        'Built prototype pages and style systems that kept branding consistent across hundreds of high-traffic sports storefronts.',
+        'I led front-end development for sports storefronts. I built page prototypes and shared styles that let each store use its own team colors and branding.',
       ],
     },
   ],
@@ -122,9 +109,13 @@ export const site = {
   ],
   projects: [
     { title: 'ADCAdmin', image: '/images/projects/adcadmin.webp', org: 'SS&C Advent' },
-    { title: 'SS&C Advent', image: '/images/projects/ssc-advent.webp', org: 'SS&C Advent' },
-    { title: 'Advent Community', image: '/images/projects/advent-community.webp', org: 'SS&C Advent' },
-    { title: 'Gate (reskin)', image: '/images/projects/gate-reskin.webp', org: 'SS&C Advent' },
+    { title: 'Advent website', image: '/images/projects/ssc-advent.webp', org: 'SS&C Advent' },
+    {
+      title: 'Advent Community',
+      image: '/images/projects/advent-community.webp',
+      org: 'SS&C Advent',
+    },
+    { title: 'Gate redesign', image: '/images/projects/gate-reskin.webp', org: 'SS&C Advent' },
     { title: 'Gate', image: '/images/projects/gate.webp', org: 'SS&C Advent' },
     { title: 'DCAdmin', image: '/images/projects/dcadmin.webp', org: 'SS&C Advent' },
     {
@@ -133,11 +124,15 @@ export const site = {
       org: 'Optimum Healthcare IT',
     },
     {
-      title: 'Optimum Healthcare IT',
+      title: 'Optimum website',
       image: '/images/projects/optimum.webp',
       org: 'Optimum Healthcare IT',
     },
-    { title: 'Portfolio Data Admin', image: '/images/projects/portfolio-data.webp', org: 'SS&C Advent' },
+    {
+      title: 'Portfolio Data Admin',
+      image: '/images/projects/portfolio-data.webp',
+      org: 'SS&C Advent',
+    },
     {
       title: 'Skillmarket Consultants',
       image: '/images/projects/skillmarket-consultants.webp',
@@ -146,9 +141,13 @@ export const site = {
     { title: 'Skillmarket', image: '/images/projects/skillmarket.webp', org: 'Skillmarket' },
     { title: 'Status Cloud', image: '/images/projects/status-cloud.webp', org: 'Status' },
     { title: 'Status Center', image: '/images/projects/status-center.webp', org: 'Status' },
-    { title: 'Status Page', image: '/images/projects/status-page.webp', org: 'Status' },
     {
-      title: 'Status Page (reskin)',
+      title: 'Service status dashboard',
+      image: '/images/projects/status-page.webp',
+      org: 'Status',
+    },
+    {
+      title: 'Status page redesign',
       image: '/images/projects/status-page-reskin.webp',
       org: 'Status',
     },

@@ -19,8 +19,8 @@ export const site = {
     resume: '/docs/Resume_Jonathan_Hustead_Staff_Software_Engineer.pdf?v=editorial1',
   },
   headshot: {
-    src: '/images/headshot-640.webp',
-    srcSet: '/images/headshot-320.webp 320w, /images/headshot-640.webp 640w',
+    src: '/images/headshot-640.webp?v=portrait2',
+    srcSet: '/images/headshot-320.webp?v=portrait2 320w, /images/headshot-640.webp?v=portrait2 640w',
     sizes: '(max-width: 740px) 8rem, 20rem',
     alt: 'Portrait of Jonathan Hustead',
     width: 640,

@@ -15,6 +15,14 @@ def save_webp(im: Image.Image, path: Path, quality: int = 78) -> None:
     im.save(path, format="WEBP", quality=quality, method=6)
 
 
+def fit_box(im: Image.Image, max_width: int, max_height: int) -> Image.Image:
+    scale = min(1.0, max_width / im.width, max_height / im.height)
+    if scale >= 1.0:
+        return im.convert("RGB")
+    size = (max(1, round(im.width * scale)), max(1, round(im.height * scale)))
+    return im.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+
+
 def fit_width(im: Image.Image, width: int) -> Image.Image:
     if im.width <= width:
         return im.convert("RGB")
@@ -52,11 +60,11 @@ def main() -> None:
     signaldesk_src = PROJECTS / "signaldesk.png"
     if signaldesk_src.exists():
         sd = Image.open(signaldesk_src)
-        save_webp(fit_width(sd, 640), PROJECTS / "signaldesk-640.webp", quality=82)
+        save_webp(fit_width(sd, 660), PROJECTS / "signaldesk-660.webp", quality=82)
         save_webp(fit_width(sd, 1280), PROJECTS / "signaldesk-1280.webp", quality=82)
         print(
-            f"signaldesk: 640={Image.open(PROJECTS / 'signaldesk-640.webp').size} "
-            f"{(PROJECTS / 'signaldesk-640.webp').stat().st_size // 1024}KB | "
+            f"signaldesk: 660={Image.open(PROJECTS / 'signaldesk-660.webp').size} "
+            f"{(PROJECTS / 'signaldesk-660.webp').stat().st_size // 1024}KB | "
             f"1280={Image.open(PROJECTS / 'signaldesk-1280.webp').size} "
             f"{(PROJECTS / 'signaldesk-1280.webp').stat().st_size // 1024}KB"
         )
@@ -65,9 +73,9 @@ def main() -> None:
         if path.stem.startswith("signaldesk-"):
             continue
         im = Image.open(path)
-        # Compact card thumbnails for 1x desktop (~480px) and mobile (~320-565px)
-        thumb_sm = fit_width(im, 560)
-        save_webp(thumb_sm, THUMBS / f"{path.stem}-560.webp", quality=76)
+        # Compact card thumbnails matching .preview inner box (580x316 covers 1x desktop & 1.75x mobile)
+        thumb_sm = fit_box(im, 580, 316)
+        save_webp(thumb_sm, THUMBS / f"{path.stem}-580.webp", quality=76)
         # Higher-DPI grid thumbnails (~860px)
         thumb = fit_width(im, 860)
         if not (THUMBS / path.name).exists():
@@ -77,11 +85,12 @@ def main() -> None:
         if full.size != im.size:
             save_webp(full, path, quality=80)
 
+        sm_path = THUMBS / f"{path.stem}-580.webp"
         print(
             f"{path.name}: full={Image.open(path).size} "
             f"{path.stat().st_size // 1024}KB | "
-            f"560={Image.open(THUMBS / f'{path.stem}-560.webp').size} "
-            f"{(THUMBS / f'{path.stem}-560.webp').stat().st_size // 1024}KB | "
+            f"580={Image.open(sm_path).size} "
+            f"{sm_path.stat().st_size // 1024}KB | "
             f"860={Image.open(THUMBS / path.name).size} "
             f"{(THUMBS / path.name).stat().st_size // 1024}KB"
         )

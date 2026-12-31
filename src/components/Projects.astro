@@ -29,20 +29,24 @@ const selected = features.map(([slug, title, description]) => ({
 }));
 const archive = site.projects.filter((p) => !selected.some((f) => f.image === p.image));
 const thumbSm = (image: string) =>
-  image.replace('/projects/', '/projects/thumbs/').replace(/\.webp$/, '-560.webp');
+  image.replace('/projects/', '/projects/thumbs/').replace(/\.webp$/, '-580.webp');
 const thumbLg = (image: string) => image.replace('/projects/', '/projects/thumbs/');
+const previewSizes = (width: number, height: number) => {
+  const scale = Math.min(1, width / height / 1.84);
+  return `(max-width: 740px) ${(78 * scale).toFixed(1)}vw, min(${(30 * scale).toFixed(1)}rem, ${(38 * scale).toFixed(1)}vw)`;
+};
 ---
 
 <section id="work" class="wrap">
   <h2>Selected work</h2>
   <article id="signaldesk">
     <img
-      src="/images/projects/signaldesk-640.webp"
-      srcset="/images/projects/signaldesk-640.webp 640w, /images/projects/signaldesk-1280.webp 1280w"
+      src="/images/projects/signaldesk-660.webp"
+      srcset="/images/projects/signaldesk-660.webp 660w, /images/projects/signaldesk-1280.webp 1280w"
       sizes="(max-width: 800px) 89vw, min(35.5rem, 46vw)"
       alt="SignalDesk incident history with search and status filters"
-      width="640"
-      height="480"
+      width="660"
+      height="495"
       fetchpriority="high"
     />
     <div>
@@ -66,8 +70,8 @@ const thumbLg = (image: string) => image.replace('/projects/', '/projects/thumbs
         >
           <img
             src={thumbSm(project.image)}
-            srcset={`${thumbSm(project.image)} 560w, ${thumbLg(project.image)} 860w, ${project.image} 1280w`}
-            sizes="(max-width: 740px) 78vw, min(30rem, 38vw)"
+            srcset={`${thumbSm(project.image)} ${project.width}w, ${thumbLg(project.image)} 860w, ${project.image} 1280w`}
+            sizes={previewSizes(project.width, project.height)}
             alt={project.title + ' interface'}
             width={project.width}
             height={project.height}
@@ -88,7 +92,7 @@ const thumbLg = (image: string) => image.replace('/projects/', '/projects/thumbs
         <a href={p.image} data-title={p.title}>
           <img
             src={thumbSm(p.image)}
-            srcset={`${thumbSm(p.image)} 560w, ${thumbLg(p.image)} 860w`}
+            srcset={`${thumbSm(p.image)} ${p.width}w, ${thumbLg(p.image)} 860w`}
             sizes="(max-width: 740px) 89vw, min(34rem, 43vw)"
             alt=""
             width={p.width}

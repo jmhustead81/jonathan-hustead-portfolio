@@ -115,6 +115,12 @@ export const site = {
       image: '/images/projects/advent-community.webp',
       org: 'SS&C Advent',
     },
+    { title: 'Community', image: '/images/projects/community.webp', org: 'SS&C Advent' },
+    {
+      title: 'Community Admin',
+      image: '/images/projects/community-admin.webp',
+      org: 'SS&C Advent',
+    },
     { title: 'Gate redesign', image: '/images/projects/gate-reskin.webp', org: 'SS&C Advent' },
     { title: 'Gate', image: '/images/projects/gate.webp', org: 'SS&C Advent' },
     { title: 'DCAdmin', image: '/images/projects/dcadmin.webp', org: 'SS&C Advent' },

@@ -231,6 +231,7 @@ button {
 }
 .preview img {
   width: 100%;
+  height: auto;
   max-height: 100%;
   object-fit: contain;
   border-radius: 4px;
@@ -276,6 +277,7 @@ summary {
 }
 .archive img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1.9;
   object-fit: contain;
   background: #202c35;

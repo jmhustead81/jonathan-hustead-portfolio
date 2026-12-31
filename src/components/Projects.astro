@@ -28,12 +28,23 @@ const selected = features.map(([slug, title, description]) => ({
   description,
 }));
 const archive = site.projects.filter((p) => !selected.some((f) => f.image === p.image));
+const thumbSm = (image: string) =>
+  image.replace('/projects/', '/projects/thumbs/').replace(/\.webp$/, '-560.webp');
+const thumbLg = (image: string) => image.replace('/projects/', '/projects/thumbs/');
 ---
 
 <section id="work" class="wrap">
   <h2>Selected work</h2>
   <article id="signaldesk">
-    <img src="/images/projects/signaldesk.png?v=76bc231" alt="SignalDesk incident history with search and status filters" width="1280" height="960" loading="lazy" />
+    <img
+      src="/images/projects/signaldesk-640.webp"
+      srcset="/images/projects/signaldesk-640.webp 640w, /images/projects/signaldesk-1280.webp 1280w"
+      sizes="(max-width: 800px) 89vw, min(35.5rem, 46vw)"
+      alt="SignalDesk incident history with search and status filters"
+      width="640"
+      height="480"
+      fetchpriority="high"
+    />
     <div>
       <h3>SignalDesk</h3>
       <p>When you send a teammate a link to a page of incident reports, they should see the same reports you do. SignalDesk keeps the filters and page number in the URL, even with JavaScript turned off.</p>
@@ -53,7 +64,16 @@ const archive = site.projects.filter((p) => !selected.some((f) => f.image === p.
           data-title={project.title}
           aria-label={'Enlarge ' + project.title}
         >
-          <img src={project.image} alt={project.title + ' interface'} loading="lazy" />
+          <img
+            src={thumbSm(project.image)}
+            srcset={`${thumbSm(project.image)} 560w, ${thumbLg(project.image)} 860w, ${project.image} 1280w`}
+            sizes="(max-width: 740px) 78vw, min(30rem, 38vw)"
+            alt={project.title + ' interface'}
+            width={project.width}
+            height={project.height}
+            loading="lazy"
+            decoding="async"
+          />
           <span aria-hidden="true">↗</span>
         </a>
         <h3>{project.title}</h3>
@@ -66,7 +86,16 @@ const archive = site.projects.filter((p) => !selected.some((f) => f.image === p.
     <div class="grid archive">
       {archive.map((p) => (
         <a href={p.image} data-title={p.title}>
-          <img src={p.image.replace('/projects/', '/projects/thumbs/')} alt="" loading="lazy" />
+          <img
+            src={thumbSm(p.image)}
+            srcset={`${thumbSm(p.image)} 560w, ${thumbLg(p.image)} 860w`}
+            sizes="(max-width: 740px) 89vw, min(34rem, 43vw)"
+            alt=""
+            width={p.width}
+            height={p.height}
+            loading="lazy"
+            decoding="async"
+          />
           {p.title} ↗
         </a>
       ))}

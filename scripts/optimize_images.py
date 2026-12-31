@@ -43,27 +43,46 @@ def main() -> None:
 
     # Hero portrait variants (4:5)
     headshot = Image.open(IMAGES / "headshot.webp")
-    save_webp(crop_cover(headshot, 320, 400), IMAGES / "headshot-320.webp", quality=80)
-    save_webp(crop_cover(headshot, 640, 800), IMAGES / "headshot-640.webp", quality=80)
+    if not (IMAGES / "headshot-320.webp").exists():
+        save_webp(crop_cover(headshot, 320, 400), IMAGES / "headshot-320.webp", quality=80)
+    if not (IMAGES / "headshot-640.webp").exists():
+        save_webp(crop_cover(headshot, 640, 800), IMAGES / "headshot-640.webp", quality=80)
+
+    # SignalDesk featured screenshot (responsive WebP from lossless PNG source)
+    signaldesk_src = PROJECTS / "signaldesk.png"
+    if signaldesk_src.exists():
+        sd = Image.open(signaldesk_src)
+        save_webp(fit_width(sd, 640), PROJECTS / "signaldesk-640.webp", quality=82)
+        save_webp(fit_width(sd, 1280), PROJECTS / "signaldesk-1280.webp", quality=82)
+        print(
+            f"signaldesk: 640={Image.open(PROJECTS / 'signaldesk-640.webp').size} "
+            f"{(PROJECTS / 'signaldesk-640.webp').stat().st_size // 1024}KB | "
+            f"1280={Image.open(PROJECTS / 'signaldesk-1280.webp').size} "
+            f"{(PROJECTS / 'signaldesk-1280.webp').stat().st_size // 1024}KB"
+        )
 
     for path in sorted(PROJECTS.glob("*.webp")):
+        if path.stem.startswith("signaldesk-"):
+            continue
         im = Image.open(path)
-        # Grid thumbnails: enough for ~850px display at 1x and sharp enough at 1.5x
+        # Compact card thumbnails for 1x desktop (~480px) and mobile (~320-565px)
+        thumb_sm = fit_width(im, 560)
+        save_webp(thumb_sm, THUMBS / f"{path.stem}-560.webp", quality=76)
+        # Higher-DPI grid thumbnails (~860px)
         thumb = fit_width(im, 860)
-        save_webp(thumb, THUMBS / path.name, quality=76)
+        if not (THUMBS / path.name).exists():
+            save_webp(thumb, THUMBS / path.name, quality=76)
         # Lightbox / full: cap oversized sources
         full = fit_width(im, 1280)
         if full.size != im.size:
             save_webp(full, path, quality=80)
-        else:
-            # recompress in place if still large on disk
-            if path.stat().st_size > 90_000:
-                save_webp(full, path, quality=78)
 
         print(
             f"{path.name}: full={Image.open(path).size} "
             f"{path.stat().st_size // 1024}KB | "
-            f"thumb={Image.open(THUMBS / path.name).size} "
+            f"560={Image.open(THUMBS / f'{path.stem}-560.webp').size} "
+            f"{(THUMBS / f'{path.stem}-560.webp').stat().st_size // 1024}KB | "
+            f"860={Image.open(THUMBS / path.name).size} "
             f"{(THUMBS / path.name).stat().st_size // 1024}KB"
         )
 
